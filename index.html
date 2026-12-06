@@ -13,7 +13,7 @@ button,input,textarea{font:inherit;color:inherit}
 .btn.gray{background:#4a4252}.btn.gray[aria-pressed=true]{background:var(--ac)}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .st{margin:4px 0 20px;min-height:18px;color:var(--mut);font-size:13px}
-.cols{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;gap:24px;align-items:start}
 .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
 #sl{display:flex;flex-direction:column;gap:10px}
 .scn{position:relative;flex-shrink:0;min-height:96px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#3a2447,#6d2f8a) center/cover no-repeat;cursor:pointer;border:2px solid transparent;display:flex;flex-direction:column;justify-content:flex-end;padding:8px}
@@ -27,7 +27,7 @@ button,input,textarea{font:inherit;color:inherit}
 .scnn{width:100%;background:transparent;border:0;border-bottom:1px solid transparent;font-weight:700;font-size:16px;padding:2px 0}
 .scnn:focus{outline:0;border-color:#fff}
 .scnc{font-size:12px;color:#ddd}
-.mh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}.mh h2{margin:0;font-size:24px;font-weight:700}.mh span{color:var(--mut);font-size:14px}
+.mh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}.mh h2{margin:0;font-size:24px;font-weight:700}.mh span{color:var(--mut);font-size:14px}.mh .btn{margin-left:auto;padding:7px 16px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
 .empty{color:var(--mut);grid-column:1/-1}
 .sbc{background:var(--panel);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
@@ -44,6 +44,21 @@ button,input,textarea{font:inherit;color:inherit}
 .sbt,.sbd{width:100%;background:var(--p2);border:0;border-radius:10px;padding:8px 10px}
 .sbt{font-weight:700;height:40px}.sbd{resize:none;font-size:14px;line-height:1.4;overflow:hidden;min-height:48px}
 .sbt::placeholder,.sbd::placeholder{color:var(--mut)}
+.sfxh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:34px 0 12px}.sfxh h2{margin:0;font-size:24px;font-weight:700}.sfxh .sp{flex:1}.sfxh .btn{padding:7px 16px;font-size:14px}
+.sfxh label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut)}#sfxv{width:100px}
+.sfxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sfx{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:14px;padding:8px;border:2px solid transparent}.sfx.playing{border-color:var(--ac)}
+.sfxp{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--ac);cursor:pointer;font-size:14px}.sfxp::before{content:"▶";margin-left:2px}.sfxp:hover{filter:brightness(1.2)}.sfxp:active{transform:scale(.94)}
+.sfxt{flex:1;min-width:0;height:36px;background:var(--p2);border:0;border-radius:10px;padding:0 10px;font-weight:700}.sfxt::placeholder{color:var(--mut)}
+.sfxd{font-size:12px;color:var(--mut)}
+#tr{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(10,5,14,.78)}#tr.on{display:flex}
+.trc{width:min(760px,100%);max-height:96vh;overflow-y:auto;background:#1c1223;border:1.5px solid #8f8498;border-radius:20px;padding:22px}
+.trc h2{font-weight:400;font-size:24px;margin:0 0 6px}.trc p{margin:0 0 14px;font-size:14px;color:var(--mut);line-height:1.5}
+#tr-c{display:block;width:100%;height:130px;border-radius:12px;background:#150d1a;touch-action:none;cursor:ew-resize}
+.trf{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 4px}.trf label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.trf input{width:110px;height:40px;border:0;border-radius:10px;background:var(--p2);padding:0 10px;font-size:16px}#tr-l{color:var(--mut);font-size:13px;margin-left:auto}
+.tre{min-height:18px;font-size:13px;color:#ffa3b8;margin:6px 0}
+.trb{display:flex;gap:10px;flex-wrap:wrap}.trb .btn{flex:1;min-width:90px}
 .lock .ed{display:none!important}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#1c1223;border-top:1px solid #4a2d5a}
 #bar.on{display:flex}
@@ -57,6 +72,16 @@ input[type=range]{accent-color:var(--ac)}
 #bar .b2:hover{background:var(--ac)}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9;background:#2b1a35;border:1px solid #4a2d5a;border-radius:14px;padding:12px 18px;font-size:14px;max-width:92vw}
 .dropnow::after{content:"Drop songs to add them";position:fixed;inset:12px;z-index:8;display:grid;place-items:center;border:3px dashed var(--ac);border-radius:20px;background:rgba(21,11,29,.8);font-size:28px;pointer-events:none}
+.scr{position:sticky;top:16px;height:calc(100vh - 110px);display:flex;flex-direction:column;gap:10px;min-width:0}
+.scrh{display:flex;align-items:center;gap:8px}.scrh h2{margin:0;font-size:24px;font-weight:700}.scrh .sp{flex:1}
+#scrn{color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.scr .ib{background:var(--p2)}.scr .ib:hover{background:var(--ac)}.scr .ib:disabled{opacity:.4;cursor:default;background:var(--p2)}
+#scrt{flex:1;min-height:0;width:100%;resize:none;background:var(--panel);border:0;border-radius:14px;padding:14px;font-size:var(--sf,16px);line-height:1.65}
+#scrt::placeholder{color:var(--mut)}
+.scr [hidden]{display:none!important}.scr .ib[aria-pressed=true]{background:var(--ac)}
+.scrh2{display:flex;gap:6px;flex-wrap:wrap}
+#spdf{flex:1;min-height:0;width:100%;border:0;border-radius:14px;background:#fff}
+@media(max-width:1199px){.cols{grid-template-columns:270px minmax(0,1fr)}.scr{grid-column:1/-1;position:static;height:auto}#scrt{flex:none;height:420px}#spdf{flex:none;height:560px}}
 @media(max-width:800px){.cols{grid-template-columns:1fr}.side{position:static;max-height:none}#sl{flex-direction:row;overflow-x:auto}.scn{min-width:200px}.w{padding:16px 14px 190px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
@@ -64,9 +89,12 @@ input[type=range]{accent-color:var(--ac)}
 <div class="head"><h1>Soundboard</h1><button class="btn gray" id="lockb" aria-pressed="false" title="Locks editing, dragging and deleting">Show mode: off</button><button class="btn" id="add">+ Add songs</button></div>
 <p class="st" id="st" role="status"></p>
 <div class="cols"><aside class="side" aria-label="Scenes"><div id="sl"></div><button class="btn" id="ascn">+ Add scene</button></aside>
-<div class="main"><div class="mh"><h2 id="sn"></h2><span id="sc"></span></div><div class="grid" id="grid"></div></div></div>
-<input type="file" id="fa" accept="audio/*,.mp3" multiple hidden><input type="file" id="fc" accept="image/*" hidden><input type="file" id="fb" accept="image/*" hidden>
+<div class="main"><div class="mh"><h2 id="sn"></h2><span id="sc"></span><button class="btn" id="show" type="button">Show on tab 2</button></div><div class="grid" id="grid"></div>
+<div class="sfxh"><h2>Sound effects</h2><span class="sp"></span><label>Volume <input type="range" id="sfxv" min="0" max="1" step="0.01" aria-label="Effects volume"></label><button class="btn gray" id="sfxs" type="button">Stop effects</button><button class="btn" id="sfxa" type="button">+ Add effects</button></div><div class="sfxg" id="sfxg"></div></div>
+<aside class="scr" aria-label="Script"><div class="scrh"><h2>Script</h2><span id="scrn"></span><span class="sp"></span><button class="ib" id="sfm" type="button" aria-label="Smaller text">A−</button><button class="ib" id="sfp" type="button" aria-label="Larger text">A+</button><button class="ib" id="sfi" type="button" title="Load a .txt or .md file into this scene’s script">Import</button></div><div class="scrh2"><button class="ib" id="vt" type="button">Text</button><button class="ib" id="vp" type="button">PDF</button><button class="ib" id="spo" type="button" title="Open the PDF in its own tab">Open PDF</button><button class="ib ed" id="spx" type="button">Remove PDF</button><button class="ib" id="spa" type="button" title="Show a PDF script exactly as it is">Add PDF</button></div><iframe id="spdf" title="PDF script" hidden></iframe><textarea id="scrt" placeholder="Paste or type the script for this scene…" aria-label="Script for this scene"></textarea></aside></div>
+<input type="file" id="fp" accept="application/pdf,.pdf" hidden><input type="file" id="fs" accept=".txt,.md,text/plain" hidden><input type="file" id="fx" accept="audio/*,.mp3" multiple hidden><input type="file" id="fa" accept="audio/*,.mp3" multiple hidden><input type="file" id="fc" accept="image/*" hidden><input type="file" id="fb" accept="image/*" hidden>
 </div>
+<div id="tr" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="trc"><h2 id="tr-h">Trim</h2><p id="tr-n"></p><canvas id="tr-c" height="130" aria-label="Waveform. Drag the start and end handles."></canvas><div class="trf"><label>Start (seconds)<input type="number" id="tr-s" min="0" step="0.1"></label><label>End (seconds)<input type="number" id="tr-e" min="0" step="0.1"></label><span id="tr-l"></span></div><div class="tre" id="tr-m" role="alert"></div><div class="trb"><button type="button" class="btn gray" id="tr-p">Preview</button><button type="button" class="btn gray" id="tr-r">Reset</button><button type="button" class="btn gray" id="tr-x">Cancel</button><button type="button" class="btn" id="tr-ok">Save trim</button></div></div></div>
 <div id="bar" role="region" aria-label="Now playing"><button id="pp" aria-label="Play or pause"></button><div id="bt"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"><span id="tm">0:00 / 0:00</span><label><input type="checkbox" id="loop"> Loop</label><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume"><button class="b2" id="fade">Fade out</button><button class="b2" id="stop">Stop</button></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -74,9 +102,10 @@ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
 const GRIP='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
-let S={scenes:[],tracks:[],next:1},sel=0,lock=false,cur=0;
+let S={scenes:[],tracks:[],sfx:[],next:1},sel=0,lock=false,cur=0;
 const scn=id=>S.scenes.find(s=>s.id===id),trk=id=>S.tracks.find(t=>t.id===id);
 const inScene=id=>S.tracks.filter(t=>t.scene===id);
+const eff=o=>(o.te>0?o.te:o.dur)-(o.ts||0),cut=o=>(o.ts>0||o.te>0)?'✂ ':'';
 const cnt=id=>{const n=inScene(id).length;return n+' song'+(n===1?'':'s')};
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 
@@ -94,15 +123,15 @@ function hyd(root){root.querySelectorAll('[data-k]').forEach(async el=>{const u=
 
 /* ---- drawing ---- */
 const grow=a=>{a.style.height='auto';a.style.height=a.scrollHeight+2+'px'};
-function lockUI(){document.body.classList.toggle('lock',lock);document.querySelectorAll('.scnn,.sbt,.sbd').forEach(i=>i.readOnly=lock);$('#add').disabled=$('#ascn').disabled=lock;$('#st').textContent=lock?'Show mode is on: editing, dragging and deleting are locked.':''}
+function lockUI(){document.body.classList.toggle('lock',lock);document.querySelectorAll('.scnn,.sbt,.sbd,.sfxt,#scrt').forEach(i=>i.readOnly=lock);$('#sfi').disabled=$('#spa').disabled=lock||!scn(sel);$('#add').disabled=$('#ascn').disabled=$('#sfxa').disabled=lock;$('#st').textContent=lock?'Show mode is on: editing, dragging and deleting are locked.':''}
 function drawScenes(){$('#sl').innerHTML=S.scenes.map(s=>`<div class="scn${s.id===sel?' on':''}" data-id="${s.id}"${s.bg?` data-k="b:${s.id}"`:''}><div class="row ed"><button class="ib scg" draggable="true" title="Drag to reorder" aria-label="Drag to move this scene">${GRIP}</button><button class="ib scp" title="Choose a background photo">Photo</button><button class="ib scx" aria-label="Delete this scene" title="Delete scene">×</button></div><input class="scnn" maxlength="60" placeholder="Scene name" value="${E(s.name)}" aria-label="Scene name"><span class="scnc">${cnt(s.id)}</span></div>`).join('');hyd($('#sl'));lockUI()}
 function drawSongs(){const s=scn(sel);$('#sn').textContent=s?(s.name||'Untitled scene'):'';$('#sc').textContent=s?cnt(sel):'';
  const l=s?inScene(sel):[];
- $('#grid').innerHTML=l.length?l.map(t=>`<div class="sbc" data-id="${t.id}"><div class="sbimg"><div class="note">♪</div>${t.c?`<img data-k="c:${t.id}" alt="" draggable="false">`:''}<button class="sbplay" aria-label="Play or pause"></button><div class="ed"><button class="ib sbh" draggable="true" title="Drag to move" aria-label="Drag to move this song">${GRIP}</button><button class="ib sbx" aria-label="Delete this song" title="Delete">×</button></div><button class="ib sbcam ed">Change picture</button>${t.dur?`<span class="dur">${fmt(t.dur)}</span>`:''}</div><input class="sbt" maxlength="80" placeholder="Untitled song" value="${E(t.title)}" aria-label="Song title"><textarea class="sbd" rows="2" maxlength="500" placeholder="Add a description (scene, cue, notes…)" aria-label="Description">${E(t.desc)}</textarea></div>`).join('')
+ $('#grid').innerHTML=l.length?l.map(t=>`<div class="sbc" data-id="${t.id}"><div class="sbimg"><div class="note">♪</div>${t.c?`<img data-k="c:${t.id}" alt="" draggable="false">`:''}<button class="sbplay" aria-label="Play or pause"></button><div class="ed"><button class="ib sbh" draggable="true" title="Drag to move" aria-label="Drag to move this song">${GRIP}</button><button class="ib sbtr" title="Trim this song">✂ Trim</button><button class="ib sbx" aria-label="Delete this song" title="Delete">×</button></div><button class="ib sbcam ed">Change picture</button>${t.dur?`<span class="dur">${cut(t)}${fmt(eff(t))}</span>`:''}</div><input class="sbt" maxlength="80" placeholder="Untitled song" value="${E(t.title)}" aria-label="Song title"><textarea class="sbd" rows="2" maxlength="500" placeholder="Add a description (scene, cue, notes…)" aria-label="Description">${E(t.desc)}</textarea></div>`).join('')
   :`<p class="empty">${!S.scenes.length?'No scenes yet. Press “+ Add scene” on the left to start.':'No songs in this scene yet. Press “+ Add songs” or drop MP3 files on this page.'}</p>`;
  $('#grid').querySelectorAll('.sbd').forEach(grow);hyd($('#grid'));lockUI();syncPlay()}
 async function backdrop(){const s=scn(sel);document.body.style.backgroundImage='';if(s&&s.bg){const id=s.id,u=await url('b:'+id);if(u&&sel===id)document.body.style.backgroundImage='url("'+u+'")'}drawDisp()}
-const render=()=>{drawScenes();drawSongs();backdrop()};
+const render=()=>{drawScenes();drawSongs();backdrop();updShow();drawSfx();drawScript()};
 
 /* ---- scenes and songs ---- */
 function mkScene(){const s={id:S.next++,name:'Scene '+(S.scenes.length+1),bg:false};S.scenes.push(s);sel=s.id;store('sb_sel',String(sel));return s}
@@ -119,52 +148,152 @@ async function shrink(f,max){if(!/^image\//.test(f.type))throw new Error('Choose
 async function setImg(kind,id,f){if(!f||lock)return;try{const o=kind==='b'?scn(id):trk(id),k=kind+':'+id;drop(k);await putF(k,await shrink(f,kind==='b'?1920:800));if(kind==='b')o.bg=true;else o.c=true;await save();render()}catch(e){toast(e.message||'Could not use that picture.')}}
 async function rmTrack(id){const t=trk(id);if(!t||lock||!confirm('Delete “'+(t.title||'Untitled song')+'”?'))return;if(cur===id)stopPlay(true);S.tracks=S.tracks.filter(x=>x!==t);await delF('a:'+id);await delF('c:'+id);await save();drawSongs();drawScenes()}
 async function rmScene(id){const s=scn(id);if(!s||lock)return;const l=inScene(id);if(!confirm('Delete the scene “'+(s.name||'Untitled scene')+'”'+(l.length?' and its '+l.length+' song'+(l.length===1?'':'s'):'')+'?'))return;
- if(l.some(t=>t.id===cur))stopPlay(true);for(const t of l){await delF('a:'+t.id);await delF('c:'+t.id)}await delF('b:'+id);
- S.tracks=S.tracks.filter(t=>t.scene!==id);S.scenes=S.scenes.filter(x=>x!==s);if(sel===id)sel=S.scenes.length?S.scenes[0].id:0;store('sb_sel',String(sel));await save();render()}
+ if(l.some(t=>t.id===cur))stopPlay(true);for(const t of l){await delF('a:'+t.id);await delF('c:'+t.id)}await delF('b:'+id);await delF('p:'+id);
+ S.tracks=S.tracks.filter(t=>t.scene!==id);S.scenes=S.scenes.filter(x=>x!==s);if(shown===id)shown=0;if(sel===id)sel=S.scenes.length?S.scenes[0].id:0;store('sb_sel',String(sel));await save();render()}
 const later=(()=>{let t;return f=>{clearTimeout(t);t=setTimeout(f,400)}})();
 
 /* ---- projector tab: shows the selected scene's photo (drag it to a second screen, click it for full screen) ---- */
 const DN='local_scene_display',SKEL='<!doctype html><meta charset="utf-8"><title>Scene</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;cursor:none}#im{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;display:none}#nm{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:5vw;font-size:6vw;font-weight:700;background:linear-gradient(135deg,#1c1223,#6d2f8a)}</style><img id="im" alt=""><div id="nm"></div><script>document.addEventListener("click",function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()})<\/script>';
-let dw=null;
+let dw=null,shown=0;   /* shown = the scene tab 2 is displaying; it only changes when you press the button */
 const dReady=()=>{try{return !!dw&&!dw.closed&&!!dw.document.getElementById('im')}catch(e){return false}};
 function dOpen(){if(dReady())return true;let w=null;try{w=window.open('',DN)}catch(e){}if(!w)return false;try{if(!w.document.getElementById('im')){w.document.open();w.document.write(SKEL);w.document.close()}}catch(e){return false}dw=w;return true}
-async function drawDisp(){if(!dReady())return;const s=scn(sel),d=dw.document,im=d.getElementById('im'),nm=d.getElementById('nm');d.title=(s&&s.name)||'Scene';nm.textContent=(s&&s.name)||'';
- if(s&&s.bg){const id=s.id,u=await url('b:'+id);if(!u||sel!==id||!dReady())return;im.src=u;im.style.display='block';nm.style.display='none'}else{im.removeAttribute('src');im.style.display='none';nm.style.display='grid'}}
+async function drawDisp(){if(!dReady())return;const s=scn(shown),d=dw.document,im=d.getElementById('im'),nm=d.getElementById('nm');d.title=(s&&s.name)||'Scene';nm.textContent=(s&&s.name)||'';
+ if(s&&s.bg){const id=s.id,u=await url('b:'+id);if(!u||shown!==id||!dReady())return;im.src=u;im.style.display='block';nm.style.display='none'}else{im.removeAttribute('src');im.style.display='none';nm.style.display='grid'}}
+
+function updShow(){const b=$('#show');if(!b)return;const on=dReady()&&shown===sel&&!!sel;b.disabled=!sel||on;b.textContent=on?'Showing on tab 2':'Show on tab 2';b.title=dReady()&&shown?'Tab 2 is showing: '+((scn(shown)||{}).name||'Untitled scene'):'Opens a second tab for a projector or screen'}
+$('#show').onclick=()=>{if(!sel)return;if(!dOpen())return toast('Your browser blocked the new tab. Allow pop-ups for this page, then press the button again.');shown=sel;drawDisp();updShow()};
+setInterval(updShow,1500);
+
+/* ---- sound effects: short sounds that play over the music; press one again to layer it, or stop them all ---- */
+const sfxPlay=new Map(),sv=$('#sfxv');sv.value=store('sb_sfxv')||.9;
+function sfxSync(){document.querySelectorAll('.sfx').forEach(c=>c.classList.toggle('playing',((sfxPlay.get(+c.dataset.id)||{}).size||0)>0))}
+function drawSfx(){const l=S.sfx||[];$('#sfxg').innerHTML=l.length?l.map(x=>`<div class="sfx" data-id="${x.id}"><button class="sfxp" aria-label="Play effect"></button><input class="sfxt" maxlength="60" placeholder="Untitled effect" value="${E(x.title)}" aria-label="Effect name">${x.dur?`<span class="sfxd">${cut(x)}${fmt(eff(x))}</span>`:''}<button class="ib sfxc ed" aria-label="Trim this effect" title="Trim">✂</button><button class="ib sfxx ed" aria-label="Delete this effect" title="Delete">×</button></div>`).join(''):'<p class="empty">No effects yet. Press “+ Add effects” to add short sounds that play over the music.</p>';lockUI();sfxSync()}
+async function sfxFire(id){const u=await url('x:'+id);if(!u)return toast('That effect’s file is missing.');
+ const a=new Audio(u);a.volume=+sv.value;let set=sfxPlay.get(id);if(!set)sfxPlay.set(id,set=new Set());set.add(a);
+ const x=S.sfx.find(v=>v.id===id);if(x&&x.ts>0)a.currentTime=x.ts;let iv=0;const end=()=>{clearInterval(iv);set.delete(a);sfxSync()};if(x&&x.te>0)iv=setInterval(()=>{if(a.currentTime>=x.te){a.pause();end()}},30);a.onended=a.onerror=end;a.play().catch(end);sfxSync()}
+function sfxStop(id){(id?[id]:[...sfxPlay.keys()]).forEach(k=>{const set=sfxPlay.get(k);if(set){[...set].forEach(a=>{a.pause();a.dispatchEvent(new Event('ended'))})}});sfxSync()}
+async function addSfx(list){if(lock)return;const fs=[...list].filter(f=>/^audio\//.test(f.type)||/\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name));if(!fs.length)return toast('Choose audio files (MP3, WAV, OGG, M4A).');
+ for(const f of fs){const id=S.next++,dur=await duration(f);S.sfx.push({id,title:f.name.replace(/\.[^.]+$/,'').slice(0,60),dur});await putF('x:'+id,f)}
+ await save();drawSfx();toast(fs.length+' effect'+(fs.length===1?'':'s')+' added.')}
+$('#sfxg').addEventListener('click',async e=>{const c=e.target.closest('.sfx');if(!c)return;const id=+c.dataset.id;
+ if(e.target.closest('.sfxp'))sfxFire(id);
+ else if(e.target.closest('.sfxc')&&!lock)trOpen('x',id);
+ else if(e.target.closest('.sfxx')&&!lock){const x=S.sfx.find(v=>v.id===id);if(!x||!confirm('Delete the effect “'+(x.title||'Untitled effect')+'”?'))return;sfxStop(id);S.sfx=S.sfx.filter(v=>v!==x);await delF('x:'+id);await save();drawSfx()}});
+$('#sfxg').addEventListener('input',e=>{const c=e.target.closest('.sfx'),x=c&&S.sfx.find(v=>v.id===+c.dataset.id);if(x&&!lock&&e.target.classList.contains('sfxt')){x.title=e.target.value;later(save)}});
+sv.oninput=()=>{store('sb_sfxv',sv.value);sfxPlay.forEach(set=>set.forEach(a=>a.volume=+sv.value))};
+$('#sfxs').onclick=()=>sfxStop();
+$('#sfxa').onclick=()=>{if(!lock)$('#fx').click()};
+$('#fx').onchange=e=>{const fs=[...e.target.files];e.target.value='';addSfx(fs)};
+
+/* ---- script: a text document for each scene, shown on the right ---- */
+const scrt=$('#scrt');let sf=+store('sb_sf')||16;const setSf=()=>scrt.style.setProperty('--sf',sf+'px');setSf();
+const pf=$('#spdf');
+function drawScript(){const s=scn(sel);$('#scrn').textContent=s?(s.name||'Untitled scene'):'';scrt.disabled=!s;const v=s&&s.script||'';if(scrt.value!==v)scrt.value=v;
+ const has=!!(s&&s.pdf),pv=has&&s.view!=='text';
+ $('#sfi').disabled=$('#spa').disabled=lock||!s;
+ ['#vt','#vp','#spo','#spx'].forEach(i=>$(i).hidden=!has);$('#spa').hidden=has;
+ $('#vt').setAttribute('aria-pressed',!pv);$('#vp').setAttribute('aria-pressed',pv);
+ scrt.hidden=pv;pf.hidden=!pv;$('#sfm').hidden=$('#sfp').hidden=$('#sfi').hidden=pv;
+ if(pv){const key='p:'+s.id+':'+(s.pv||0);if(pf.dataset.k!==key){pf.dataset.k=key;url('p:'+s.id).then(u=>{if(u&&pf.dataset.k===key)pf.src=u+'#view=FitH'})}}
+ else if(pf.dataset.k){pf.dataset.k='';pf.removeAttribute('src')}}
+scrt.addEventListener('input',()=>{const s=scn(sel);if(!s||lock)return;s.script=scrt.value;later(save)});
+$('#sfm').onclick=()=>{sf=Math.max(12,sf-2);store('sb_sf',sf);setSf()};
+$('#sfp').onclick=()=>{sf=Math.min(36,sf+2);store('sb_sf',sf);setSf()};
+$('#sfi').onclick=()=>{if(!lock&&scn(sel))$('#fs').click()};
+$('#fs').onchange=async e=>{const f=e.target.files[0];e.target.value='';const s=scn(sel);if(!f||!s||lock)return;
+ if(f.size>400000)return toast('That file is too large for a script. Keep it under 400 KB.');
+ if(s.script&&!confirm('Replace the current script for this scene?'))return;
+ try{s.script=(await f.text()).replace(/\r\n?/g,'\n');await save();drawScript();toast('Script loaded.')}catch(x){toast('Could not read that file.')}};
+$('#sl').addEventListener('input',e=>{if(e.target.classList.contains('scnn')){const s=scn(sel);if(s)$('#scrn').textContent=s.name||'Untitled scene'}});
+
+$('#vt').onclick=()=>{const s=scn(sel);if(s){s.view='text';save();drawScript()}};
+$('#vp').onclick=()=>{const s=scn(sel);if(s){s.view='pdf';save();drawScript()}};
+$('#spa').onclick=()=>{if(!lock&&scn(sel))$('#fp').click()};
+$('#fp').onchange=async e=>{const f=e.target.files[0];e.target.value='';const s=scn(sel);if(!f||!s||lock)return;
+ if(!(f.type==='application/pdf'||/\.pdf$/i.test(f.name)))return toast('Choose a PDF file.');
+ if(f.size>50*1024*1024)return toast('That PDF is too large. Keep it under 50 MB.');
+ try{drop('p:'+s.id);await putF('p:'+s.id,new Blob([f],{type:'application/pdf'}));s.pdf=true;s.view='pdf';s.pv=(s.pv||0)+1;await save();drawScript();toast('PDF added.')}catch(x){toast('Could not save that PDF.')}};
+$('#spo').onclick=async()=>{const s=scn(sel);if(!s||!s.pdf)return;const u=urls.get('p:'+s.id)||await url('p:'+s.id);if(u&&!window.open(u,'_blank'))toast('Your browser blocked the new tab. Allow pop-ups for this page.')};
+$('#spx').onclick=async()=>{const s=scn(sel);if(!s||!s.pdf||lock||!confirm('Remove the PDF from this scene?'))return;await delF('p:'+s.id);s.pdf=false;s.view='';await save();drawScript()};
+
+/* ---- trim editor: pick where a song or effect starts and ends (the original file is never changed) ---- */
+let TR=null;const trc=$('#tr-c'),trx=trc.getContext('2d'),trT=e=>{const r=trc.getBoundingClientRect();return(e.clientX-r.left)/r.width*TR.dur};
+function trDraw(){if(!TR||!TR.peaks)return;const dpr=devicePixelRatio||1,W=Math.max(300,Math.round(trc.clientWidth*dpr)),H=Math.round(130*dpr);if(trc.width!==W)trc.width=W;if(trc.height!==H)trc.height=H;
+ trx.clearRect(0,0,W,H);const N=TR.peaks.length,bw=W/N,xs=TR.s/TR.dur*W,xe=TR.e/TR.dur*W;
+ for(let i=0;i<N;i++){const x=i*bw,bh=Math.max(2,TR.peaks[i]*H*.9);trx.fillStyle=(x+bw/2>=xs&&x+bw/2<=xe)?'#c06be0':'#4a3a55';trx.fillRect(x,(H-bh)/2,Math.max(1,bw-1),bh)}
+ trx.fillStyle='#fff';[xs,xe].forEach(x=>{trx.fillRect(x-1.5*dpr,0,3*dpr,H);trx.fillRect(x-5*dpr,H/2-16*dpr,10*dpr,32*dpr)});
+ if(TR.ph>=0){trx.fillStyle='#ffcc33';trx.fillRect(TR.ph/TR.dur*W-1,0,2*dpr,H)}}
+function trSync(skip){if(!TR)return;if(skip!=='s')$('#tr-s').value=TR.s.toFixed(2);if(skip!=='e')$('#tr-e').value=TR.e.toFixed(2);$('#tr-l').textContent='Keeps '+(TR.e-TR.s).toFixed(1)+' s of '+TR.dur.toFixed(1)+' s'}
+function trStop(){if(TR&&TR.au){TR.au.pause();TR.au=null;TR.ph=-1;$('#tr-p').textContent='Preview';trDraw()}}
+function trPrev(){if(!TR||!TR.peaks)return;trStop();url((TR.kind==='x'?'x:':'a:')+TR.id).then(u=>{if(!u||!TR)return;const a=new Audio(u);a.volume=.9;a.currentTime=TR.s;TR.au=a;$('#tr-p').textContent='Stop preview';
+ const tick=()=>{if(!TR||TR.au!==a)return;if(a.currentTime>=TR.e||a.ended){trStop();return}TR.ph=a.currentTime;trDraw();requestAnimationFrame(tick)};a.play().then(()=>requestAnimationFrame(tick)).catch(()=>trStop())})}
+function trClose(){trStop();TR=null;$('#tr').classList.remove('on');document.body.style.overflow=''}
+async function trOpen(kind,id){const obj=kind==='x'?S.sfx.find(v=>v.id===id):trk(id);if(!obj||lock)return;
+ if(!au.paused)au.pause();
+ $('#tr').classList.add('on');document.body.style.overflow='hidden';$('#tr-h').textContent='Trim: '+(obj.title||'Untitled');$('#tr-n').textContent='Loading the waveform…';$('#tr-m').textContent='';$('#tr-ok').disabled=true;$('#tr-p').textContent='Preview';
+ const me=TR={kind,id,obj,peaks:null,dur:0,s:0,e:0,drag:null,au:null,ph:-1};
+ try{const b=await getF((kind==='x'?'x:':'a:')+id);if(!b)throw 0;const ab=await b.arrayBuffer(),ac=new(window.AudioContext||window.webkitAudioContext)();let buf;try{buf=await ac.decodeAudioData(ab)}finally{if(ac.close)ac.close()}
+  if(TR!==me)return;const N=800,ch=buf.getChannelData(0),step=Math.max(1,Math.floor(ch.length/N)),pk=new Float32Array(N);
+  for(let i=0;i<N;i++){let m=0;const a=i*step,z=Math.min(ch.length,a+step),k=Math.max(1,step>>6);for(let j=a;j<z;j+=k){const v=Math.abs(ch[j]);if(v>m)m=v}pk[i]=m}
+  me.peaks=pk;me.dur=buf.duration;me.s=obj.ts||0;me.e=obj.te>0?obj.te:buf.duration;
+  $('#tr-n').textContent='Drag the white handles or type the times. Preview plays only the part you keep.';$('#tr-ok').disabled=false;trSync();trDraw()}
+ catch(e){if(TR===me)$('#tr-n').textContent='Could not read that audio file to draw it.'}}
+function trMove(e){const t=Math.max(0,Math.min(TR.dur,trT(e)));if(TR.drag==='s')TR.s=Math.min(t,TR.e-.1);else TR.e=Math.max(t,TR.s+.1);trSync();trDraw()}
+trc.addEventListener('pointerdown',e=>{if(!TR||!TR.peaks)return;try{trc.setPointerCapture(e.pointerId)}catch(x){}const t=trT(e);TR.drag=Math.abs(t-TR.s)<=Math.abs(t-TR.e)?'s':'e';trMove(e)});
+trc.addEventListener('pointermove',e=>{if(TR&&TR.drag)trMove(e)});
+['pointerup','pointercancel'].forEach(n=>trc.addEventListener(n,()=>{if(TR)TR.drag=null}));
+['s','e'].forEach(k=>{const i=$('#tr-'+k);
+ i.addEventListener('input',()=>{if(!TR||!TR.peaks)return;const v=parseFloat(i.value);if(isNaN(v))return;if(k==='s')TR.s=Math.max(0,Math.min(v,TR.e-.1));else TR.e=Math.min(TR.dur,Math.max(v,TR.s+.1));trSync(k);trDraw()});
+ i.addEventListener('change',()=>{trSync();trDraw()})});
+$('#tr-p').onclick=()=>TR&&TR.au?trStop():trPrev();
+$('#tr-r').onclick=()=>{if(TR&&TR.peaks){TR.s=0;TR.e=TR.dur;trSync();trDraw()}};
+$('#tr-x').onclick=trClose;
+$('#tr').addEventListener('mousedown',e=>{if(e.target===$('#tr'))trClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&TR){e.preventDefault();e.stopImmediatePropagation();trClose()}},true);
+addEventListener('resize',trDraw);
+$('#tr-ok').onclick=async()=>{if(!TR||!TR.peaks)return;const{kind,id,obj,s,e,dur}=TR;
+ obj.ts=s>.05?+s.toFixed(2):0;obj.te=e<dur-.05?+e.toFixed(2):0;
+ if(kind==='a'&&cur===id)stopPlay(true);
+ trClose();await save();kind==='x'?drawSfx():drawSongs();toast(obj.ts||obj.te?'Trim saved.':'Trim removed: the full file will play.')};
 
 /* ---- player ---- */
 const au=new Audio(),vol=$('#vol'),seek=$('#seek');au.preload='auto';
 vol.value=store('sb_vol')||.8;au.volume=+vol.value;
-let fadeT=null,load=0;
+let fadeT=null,load=0,rng={s:0,e:0},rt=null;
 const stopFade=()=>{clearInterval(fadeT);fadeT=null;au.volume=+vol.value};
 function syncPlay(){document.querySelectorAll('.sbc').forEach(c=>{const on=+c.dataset.id===cur;c.classList.toggle('cur',on);c.classList.toggle('playing',on&&!au.paused)});$('#pp').textContent=au.paused?'▶':'❚❚'}
-const tm=()=>{$('#tm').textContent=fmt(au.currentTime)+' / '+fmt(au.duration);if(au.duration)seek.value=au.currentTime/au.duration*1000};
-function stopPlay(close){stopFade();au.pause();try{au.currentTime=0}catch(e){}if(close){au.removeAttribute('src');au.load();cur=0;load++;$('#bar').classList.remove('on')}tm();syncPlay()}
+const tm=()=>{const d=au.duration||0,s0=rng.s,e0=rng.e>0?rng.e:d,len=Math.max(0,e0-s0);$('#tm').textContent=fmt(Math.max(0,au.currentTime-s0))+' / '+fmt(len);if(len)seek.value=Math.min(1000,Math.max(0,(au.currentTime-s0)/len*1000))};
+function stopPlay(close){stopFade();au.pause();try{au.currentTime=rng.s}catch(e){}if(close){au.removeAttribute('src');au.load();cur=0;load++;$('#bar').classList.remove('on')}tm();syncPlay()}
 function fadeOut(){if(au.paused||fadeT)return;const v0=au.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/2000);au.volume=v0*(1-k);if(k>=1)stopPlay()},50)}
 async function play(id){if(cur===id&&au.src){au.paused?au.play().catch(()=>{}):au.pause();return}
  stopFade();const t=trk(id);if(!t)return;const n=++load,u=await url('a:'+id);if(n!==load)return;if(!u)return toast('That song’s file is missing.');
- cur=id;au.src=u;au.loop=$('#loop').checked;$('#bt').textContent=t.title||'Untitled song';$('#bar').classList.add('on');try{await au.play()}catch(e){}syncPlay()}
+ cur=id;rng={s:t.ts||0,e:t.te||0};au.src=u;if(rng.s>0)au.currentTime=rng.s;setLoop();if(dReady()&&shown!==t.scene){shown=t.scene;drawDisp();updShow()}   /* tab 2 follows the song you play */$('#bt').textContent=t.title||'Untitled song';$('#bar').classList.add('on');try{await au.play()}catch(e){}syncPlay()}
 ['play','pause','ended'].forEach(e=>au.addEventListener(e,syncPlay));
+/* a trimmed song plays only from its start point to its end point; looping repeats just that part */
+const manual=()=>rng.s>0||rng.e>0,setLoop=()=>{au.loop=$('#loop').checked&&!manual()};
+const chk=()=>{if(rng.e>0&&au.currentTime>=rng.e){if($('#loop').checked)au.currentTime=rng.s;else{au.pause();au.currentTime=rng.s}}};
+au.addEventListener('play',()=>{clearInterval(rt);rt=setInterval(chk,40)});au.addEventListener('pause',()=>clearInterval(rt));
+au.addEventListener('ended',()=>{if(manual()&&$('#loop').checked&&cur){au.currentTime=rng.s;au.play().catch(()=>{})}});
 ['timeupdate','loadedmetadata'].forEach(e=>au.addEventListener(e,tm));
 $('#pp').onclick=()=>{if(au.src)au.paused?au.play().catch(()=>{}):au.pause()};
-seek.oninput=()=>{if(au.duration)au.currentTime=seek.value/1000*au.duration};
+seek.oninput=()=>{const d=au.duration;if(!d)return;const s0=rng.s,e0=rng.e>0?rng.e:d;au.currentTime=s0+seek.value/1000*(e0-s0)};
 vol.oninput=()=>{au.volume=+vol.value;store('sb_vol',vol.value)};
-$('#loop').onchange=e=>{au.loop=e.target.checked};
+$('#loop').onchange=()=>setLoop();
 $('#fade').onclick=fadeOut;$('#stop').onclick=()=>stopPlay();
-addEventListener('keydown',e=>{if(e.code!=='Space'||!au.src)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|BUTTON)$/.test(a.tagName))return;e.preventDefault();au.paused?au.play().catch(()=>{}):au.pause()});
+addEventListener('keydown',e=>{if(e.code!=='Space'||!au.src||$('#tr').classList.contains('on'))return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|BUTTON)$/.test(a.tagName))return;e.preventDefault();au.paused?au.play().catch(()=>{}):au.pause()});
 
 /* ---- clicks and typing ---- */
 let coverFor=0,bgFor=0;
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.sbc');if(!c)return;const id=+c.dataset.id;
- if(e.target.closest('.sbplay'))play(id);else if(e.target.closest('.sbx'))rmTrack(id);else if(e.target.closest('.sbcam')&&!lock){coverFor=id;$('#fc').click()}});
+ if(e.target.closest('.sbplay'))play(id);else if(e.target.closest('.sbx'))rmTrack(id);else if(e.target.closest('.sbtr')&&!lock)trOpen('a',id);else if(e.target.closest('.sbcam')&&!lock){coverFor=id;$('#fc').click()}});
 $('#sl').addEventListener('click',e=>{const c=e.target.closest('.scn');if(!c)return;const id=+c.dataset.id;
  if(e.target.closest('.scx'))return rmScene(id);
  if(e.target.closest('.scp')){if(!lock){bgFor=id;$('#fb').click()}return}
  if(e.target.closest('.scg'))return;
- if(id!==sel){sel=id;store('sb_sel',String(id));document.querySelectorAll('.scn').forEach(x=>x.classList.toggle('on',+x.dataset.id===id));drawSongs();backdrop()}
- if(!e.target.closest('.scnn')&&!dReady()){if(dOpen())drawDisp();else toast('Your browser blocked the new tab. Allow pop-ups for this page, then click the scene again.')}});
+ if(id!==sel){sel=id;store('sb_sel',String(id));document.querySelectorAll('.scn').forEach(x=>x.classList.toggle('on',+x.dataset.id===id));drawSongs();backdrop();updShow();drawScript()}});
 $('#grid').addEventListener('input',e=>{const c=e.target.closest('.sbc'),t=c&&trk(+c.dataset.id);if(!t||lock)return;
  if(e.target.classList.contains('sbt')){t.title=e.target.value;if(cur===t.id)$('#bt').textContent=t.title||'Untitled song'}else if(e.target.classList.contains('sbd')){t.desc=e.target.value;grow(e.target)}later(save)});
-$('#sl').addEventListener('input',e=>{const c=e.target.closest('.scn'),s=c&&scn(+c.dataset.id);if(!s||lock||!e.target.classList.contains('scnn'))return;s.name=e.target.value;if(s.id===sel){$('#sn').textContent=s.name||'Untitled scene';drawDisp()}later(save)});
+$('#sl').addEventListener('input',e=>{const c=e.target.closest('.scn'),s=c&&scn(+c.dataset.id);if(!s||lock||!e.target.classList.contains('scnn'))return;s.name=e.target.value;if(s.id===sel)$('#sn').textContent=s.name||'Untitled scene';if(s.id===shown)drawDisp();later(save)});
 $('#ascn').onclick=async()=>{if(lock)return;mkScene();await save();render();const i=$('#sl .scn[data-id="'+sel+'"] .scnn');if(i){i.focus();i.select();i.scrollIntoView({block:'nearest'})}};
 $('#add').onclick=()=>{if(!lock)$('#fa').click()};
 $('#fa').onchange=e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs)};
@@ -196,7 +325,7 @@ document.addEventListener('drop',async e=>{document.body.classList.remove('dropn
 
 /* ---- start ---- */
 (async()=>{
- try{const m=await tx('meta','readonly',o=>o.get('main'));if(m&&Array.isArray(m.scenes))S=m}catch(e){toast('Saving is turned off in this browser, so nothing will be kept after you close the page.')}
+ try{const m=await tx('meta','readonly',o=>o.get('main'));if(m&&Array.isArray(m.scenes))S=m;if(!Array.isArray(S.sfx))S.sfx=[]}catch(e){toast('Saving is turned off in this browser, so nothing will be kept after you close the page.')}
  sel=parseInt(store('sb_sel'),10)||0;if(!scn(sel))sel=S.scenes.length?S.scenes[0].id:0;
  render();tm();syncPlay();
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
