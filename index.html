@@ -99,7 +99,7 @@ input[type=range]{accent-color:var(--ac)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
 <div class="w">
-<div class="head"><h1>Soundboard</h1><button class="btn gray" id="lockb" aria-pressed="false" title="Locks editing, dragging and deleting">Show mode: off</button><button class="btn" id="add">+ Add songs</button></div>
+<div class="head"><h1>Soundboard</h1><button class="btn gray" id="lockb" aria-pressed="false" title="Locks editing, dragging and deleting">Show mode: off</button><button class="btn gray" id="exp" title="Write your songs, pictures and PDFs into the project folder (media/) and update soundboard.json so you can commit them to git. Hold Shift to pick a different folder.">Save to project folder</button><button class="btn" id="add">+ Add songs</button></div>
 <p class="st" id="st" role="status"></p>
 <div class="cols"><aside class="side" aria-label="Scenes"><div id="sl"></div><button class="btn" id="ascn">+ Add scene</button></aside>
 <div class="main"><div class="mh"><h2 id="sn"></h2><span id="sc"></span><button class="btn" id="show" type="button">Show on tab 2</button></div><div class="grid" id="grid"></div>
@@ -129,10 +129,12 @@ const dbp=new Promise((ok,no)=>{const r=indexedDB.open('local_soundboard',1);r.o
 const tx=async(st,m,f)=>{const d=await dbp;return new Promise((ok,no)=>{const t=d.transaction(st,m),o=f(t.objectStore(st));t.oncomplete=()=>ok(o&&o.result);t.onerror=t.onabort=()=>no(t.error)})};
 const save=()=>tx('meta','readwrite',o=>o.put(S,'main')).catch(()=>toast('Could not save. The browser storage may be full.'));
 const putF=(k,b)=>tx('files','readwrite',o=>o.put(b,k));
-const getF=k=>tx('files','readonly',o=>o.get(k));
-const delF=k=>{drop(k);return tx('files','readwrite',o=>o.delete(k)).catch(()=>{})};
+const rawF=k=>tx('files','readonly',o=>o.get(k));
+/* a file comes from this browser's storage first, then from the project's media/ folder (listed in soundboard.json) */
+const getF=async k=>{const b=await rawF(k);if(b)return b;const p=S.files&&S.files[k];if(!p)return b;try{const r=await fetch(encodeURI(p));return r.ok?await r.blob():undefined}catch(e){}};
+const delF=k=>{drop(k);if(S.files)delete S.files[k];if(S.sent)delete S.sent[k];return tx('files','readwrite',o=>o.delete(k)).catch(()=>{})};
 const urls=new Map();
-async function url(k){if(urls.has(k))return urls.get(k);const b=await getF(k).catch(()=>null);if(!b)return null;const u=URL.createObjectURL(b);urls.set(k,u);return u}
+async function url(k){if(urls.has(k))return urls.get(k);const b=await rawF(k).catch(()=>null);if(b){const u=URL.createObjectURL(b);urls.set(k,u);return u}const p=S.files&&S.files[k];if(!p)return null;const u=encodeURI(p);urls.set(k,u);return u}
 function drop(k){const u=urls.get(k);if(u){URL.revokeObjectURL(u);urls.delete(k)}}
 function hyd(root){root.querySelectorAll('[data-k]').forEach(async el=>{const u=await url(el.dataset.k);if(!u||!el.isConnected)return;if(el.tagName==='IMG')el.src=u;else el.style.backgroundImage='url("'+u+'")'})}
 
@@ -377,12 +379,52 @@ document.addEventListener('drop',async e=>{document.body.classList.remove('dropn
   else return}
  await save();render()});
 
+/* ---- save everything into the project folder (media/ + soundboard.json) so it can go to git ---- */
+const slug=t=>String(t||'').normalize('NFKD').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase().slice(0,40)||'untitled';
+const EXT={'audio/mpeg':'mp3','audio/mp3':'mp3','audio/wav':'wav','audio/x-wav':'wav','audio/wave':'wav','audio/ogg':'ogg','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/flac':'flac','audio/aac':'aac','image/jpeg':'jpg','image/gif':'gif','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
+const extOf=b=>{const m=/\.([A-Za-z0-9]{1,5})$/.exec(b.name||'');return EXT[b.type]||(m&&m[1].toLowerCase())||'bin'};
+function mediaPath(k,b){const[kind,id]=k.split(':'),n=+id,t=kind==='a'||kind==='c'?trk(n):null,x=kind==='x'?S.sfx.find(v=>v.id===n):null,sc=kind==='b'||kind==='p'?scn(n):null;
+ let dir,label;if(kind==='a'){dir='songs';label=t&&t.title}else if(kind==='c'){dir='covers';label=t&&t.title}else if(kind==='x'){dir='effects';label=x&&x.title}else if(kind==='b'){dir='backgrounds';label=sc&&sc.name}else if(kind==='p'){dir='pdfs';label=id==='g'?'shared':sc&&sc.name}else return null;
+ if(id!=='g'&&!(t||x||sc))return null;const e=extOf(b),old=S.files[k];if(old&&old.split('.').pop()===e)return old;
+ return 'media/'+dir+'/'+(id==='g'?'shared':id+'-'+slug(label))+'.'+e}
+/* writes one file; retries a few times because VS Code, Live Server, OneDrive or antivirus can briefly touch a file mid-write */
+async function wr(dir,path,data){const parts=path.split('/'),n=parts.pop();
+ for(let i=0;;i++){try{let d=dir;for(const p of parts)d=await d.getDirectoryHandle(p,{create:true});const w=await(await d.getFileHandle(n,{create:true})).createWritable();try{await w.write(data);await w.close()}catch(e){try{await w.abort()}catch(_){}throw e}return}
+  catch(e){if(i>=4){e.path=path;throw e}await new Promise(r=>setTimeout(r,400*(i+1)))}}}
+$('#exp').onclick=async e=>{if(!window.showDirectoryPicker)return toast('This browser has folder saving turned off. In Brave, open brave://flags, search “file-system-access-api”, set it to Enabled and relaunch. Chrome and Edge work without changes.');
+ const btn=$('#exp');if(btn.disabled)return;
+ try{let dir=e.shiftKey?null:await tx('meta','readonly',o=>o.get('dir')).catch(()=>null);
+  if(dir){try{if((await dir.queryPermission({mode:'readwrite'}))!=='granted'&&(await dir.requestPermission({mode:'readwrite'}))!=='granted')dir=null}catch(x){dir=null}}
+  if(!dir){dir=await showDirectoryPicker({id:'soundboard',mode:'readwrite'});
+   try{await dir.getFileHandle('index.html')}catch(x){return toast('That folder has no index.html in it. Pick the folder that directly contains index.html.')}
+   await tx('meta','readwrite',o=>o.put(dir,'dir')).catch(()=>{});S.sent={}}  /* a newly chosen folder gets every file written again */
+  btn.disabled=true;btn.textContent='Saving…';
+  S.files=S.files||{};S.sent=S.sent||{};let n=0;
+  for(const k of await tx('files','readonly',o=>o.getAllKeys())){const b=await rawF(k);if(!b)continue;const path=mediaPath(k,b);if(!path)continue;
+   if(S.sent[k]!==b.size||S.files[k]!==path){await wr(dir,path,b);S.sent[k]=b.size;n++}S.files[k]=path}
+  const stamp=String(Date.now()),o=Object.assign({},S,{stamp});delete o.sent;delete o.fromStamp;
+  await wr(dir,'soundboard.json',new Blob([JSON.stringify(o,null,1)],{type:'application/json'}));
+  S.fromStamp=stamp;await save();toast('Saved to the project folder: '+n+' file'+(n===1?'':'s')+' written, soundboard.json updated.')}
+ catch(x){if(x&&x.name!=='AbortError')toast('Could not save '+(x.path?'“'+x.path+'”':'to the folder')+': '+(x.message||x)+' Close that file in other programs and try again.')}
+ finally{btn.disabled=false;btn.textContent='Save to project folder'}};
+
 /* ---- start ---- */
 (async()=>{
- try{const m=await tx('meta','readonly',o=>o.get('main'));if(m&&Array.isArray(m.scenes))S=m;if(!Array.isArray(S.sfx))S.sfx=[]}catch(e){toast('Saving is turned off in this browser, so nothing will be kept after you close the page.')}
+ let m=null;try{m=await tx('meta','readonly',o=>o.get('main'))}catch(e){toast('Saving is turned off in this browser, so nothing will be kept after you close the page.')}
+ if(m&&!Array.isArray(m.scenes))m=null;
+ /* a soundboard.json next to this page (a project folder, e.g. from git) */
+ let pj=null;try{const r=await fetch('soundboard.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.scenes)&&Array.isArray(j.tracks))pj=j}}catch(e){}
+ const have=!!(m&&(m.scenes.length||m.tracks.length||(m.sfx||[]).length));
+ let useP=false;
+ if(pj){if(!have)useP=true;else if(pj.stamp&&pj.stamp!==m.fromStamp){useP=confirm('The project folder has a different soundboard.json than the one this browser last used.\n\nLoad the project folder version? This replaces what this browser has saved.');if(!useP){m.fromStamp=pj.stamp}}}
+ if(useP){try{if(have){await tx('files','readwrite',o=>o.clear());[...urls.keys()].forEach(drop)}}catch(e){}
+  S=pj;S.fromStamp=pj.stamp;delete S.stamp;delete S.sent;S.files=S.files||{};await save()}
+ else if(m)S=m;
+ if(!Array.isArray(S.sfx))S.sfx=[];
  sel=parseInt(store('sb_sel'),10)||0;if(!scn(sel))sel=S.scenes.length?S.scenes[0].id:0;
  render();tm();syncPlay();
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 })();
 addEventListener('beforeunload',()=>{if(dw&&!dw.closed)try{dw.close()}catch(e){}});
 </script></body></html>
+  

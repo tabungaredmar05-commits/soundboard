@@ -1,0 +1,125 @@
+{
+ "scenes": [
+  {
+   "id": 5,
+   "name": "Aircon Introduction",
+   "bg": true
+  },
+  {
+   "id": 9,
+   "name": "Kanal Introduction",
+   "bg": true
+  },
+  {
+   "id": 11,
+   "name": "Scene 1 - Museum ",
+   "bg": true,
+   "pdf": true,
+   "view": "pdf",
+   "pv": 1
+  },
+  {
+   "id": 17,
+   "name": "Scene 1.1 SAGUTAN",
+   "bg": true
+  }
+ ],
+ "tracks": [
+  {
+   "id": 6,
+   "scene": 5,
+   "title": "PinkPantheress Stateside",
+   "desc": "Aircon intro",
+   "dur": 38,
+   "c": false
+  },
+  {
+   "id": 10,
+   "scene": 9,
+   "title": "Flow G Since day one",
+   "desc": "",
+   "dur": 84,
+   "c": false
+  },
+  {
+   "id": 13,
+   "scene": 11,
+   "title": "Peer Gynt - Morning Mood",
+   "desc": "BGM:SCENE 1 PART 1",
+   "dur": 370,
+   "c": false
+  },
+  {
+   "id": 16,
+   "scene": 11,
+   "title": "Fetty Wap - Again (Official Instrumental)",
+   "desc": "BGM:SCENE 1 PART 2",
+   "dur": 290,
+   "c": false,
+   "ts": 0,
+   "te": 20
+  },
+  {
+   "id": 20,
+   "scene": 17,
+   "title": "BGM WITH BOXING BELL",
+   "desc": "",
+   "dur": 76,
+   "c": false,
+   "fx": [
+    15
+   ]
+  },
+  {
+   "id": 18,
+   "scene": 17,
+   "title": "Ako Ang Bagyo SHEAN Karaoke Version High Quality Instrumental",
+   "desc": "",
+   "dur": 286,
+   "c": false,
+   "ts": 50,
+   "te": 90
+  },
+  {
+   "id": 21,
+   "scene": 17,
+   "title": "Complicated - Avril Lavigne Karaoke 【No Guide Melody】 Instrumental",
+   "desc": "",
+   "dur": 254,
+   "c": false,
+   "ts": 5.08,
+   "te": 93
+  }
+ ],
+ "next": 22,
+ "sfx": [
+  {
+   "id": 15,
+   "title": "Boxing Bell Sound Effect",
+   "dur": 5,
+   "ts": 1.15,
+   "te": 2.9,
+   "emoji": "💥",
+   "desc": "SFX #1"
+  }
+ ],
+ "gpdf": true,
+ "gv": 1,
+ "files": {
+  "a:10": "media/songs/10-flow-g-since-day-one.wav",
+  "a:13": "media/songs/13-peer-gynt---morning-mood.mp3",
+  "a:16": "media/songs/16-fetty-wap---again-official-instrumental.mp3",
+  "a:18": "media/songs/18-ako-ang-bagyo-shean-karaoke-version-high.mp3",
+  "a:20": "media/songs/20-bgm-with-boxing-bell.mp3",
+  "a:21": "media/songs/21-complicated---avril-lavigne-karaoke-no-g.mp3",
+  "a:6": "media/songs/6-pinkpantheress-stateside.wav",
+  "b:11": "media/backgrounds/11-scene-1---museum.jpg",
+  "b:17": "media/backgrounds/17-scene-11-sagutan.jpg",
+  "b:5": "media/backgrounds/5-aircon-introduction.jpg",
+  "b:9": "media/backgrounds/9-kanal-introduction.jpg",
+  "p:11": "media/pdfs/11-scene-1---museum.pdf",
+  "p:g": "media/pdfs/shared.pdf",
+  "x:15": "media/effects/15-boxing-bell-sound-effect.mp3"
+ },
+ "stamp": "1796571894880"
+}
