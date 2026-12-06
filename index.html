@@ -5,7 +5,7 @@
 body{margin:0;font:16px Nunito,"Segoe UI",system-ui,sans-serif;background:var(--bg) center/cover fixed no-repeat;color:#fff;min-height:100vh}
 body::before{content:"";position:fixed;inset:0;background:rgba(21,11,29,.8);pointer-events:none}
 button,input,textarea{font:inherit;color:inherit}
-.w{position:relative;max-width:1452px;margin:0 auto;padding:24px 24px 170px}
+.w{position:relative;max-width:1760px;margin:0 auto;padding:24px 24px 170px}
 .head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .head h1{flex:1;font-weight:400;font-size:36px;margin:0}
 .btn{border:0;border-radius:999px;background:var(--ac);color:#fff;font-weight:700;padding:10px 20px;cursor:pointer;white-space:nowrap}
@@ -13,7 +13,7 @@ button,input,textarea{font:inherit;color:inherit}
 .btn.gray{background:#4a4252}.btn.gray[aria-pressed=true]{background:var(--ac)}
 :focus-visible{outline:2px solid #fff;outline-offset:2px}
 .st{margin:4px 0 20px;min-height:18px;color:var(--mut);font-size:13px}
-.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 340px;gap:24px;align-items:start}
+.cols{display:grid;grid-template-columns:270px minmax(0,1fr) 600px;gap:24px;align-items:start}
 .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:2px}
 #sl{display:flex;flex-direction:column;gap:10px}
 .scn{position:relative;flex-shrink:0;min-height:96px;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#3a2447,#6d2f8a) center/cover no-repeat;cursor:pointer;border:2px solid transparent;display:flex;flex-direction:column;justify-content:flex-end;padding:8px}
@@ -56,7 +56,8 @@ button,input,textarea{font:inherit;color:inherit}
 .sbimg .sbcam.ed,.sbimg .sbemo.ed{inset:auto auto 6px 6px;display:inline-grid;font-size:12px}
 .sfxt{width:100%;height:40px;background:var(--p2);border:0;border-radius:10px;padding:0 10px;font-weight:700}.sfxt::placeholder{color:var(--mut)}
 .sfxdesc{width:100%;background:var(--p2);border:0;border-radius:10px;padding:8px 10px;resize:none;font-size:14px;line-height:1.4;overflow:hidden;min-height:48px}.sfxdesc::placeholder{color:var(--mut)}
-#em{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(10,5,14,.78)}#em.on{display:flex}
+#em,#lk{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(10,5,14,.78)}#em.on,#lk.on{display:flex}
+.lkl{display:grid;gap:6px;margin:0 0 14px}.lkl label{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:#2b1a35;cursor:pointer}.lkl input{width:18px;height:18px;flex:none}.lkl .lke{font-size:20px}.lkn{margin:0 0 12px;font-size:14px;opacity:.85}.sbln{font-size:12px}
 .emc{width:min(420px,100%);max-height:96vh;overflow-y:auto;background:#1c1223;border:1.5px solid #8f8498;border-radius:20px;padding:22px}
 .emc h2{font-weight:400;font-size:24px;margin:0 0 12px}
 .emg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:14px}
@@ -93,7 +94,7 @@ input[type=range]{accent-color:var(--ac)}
 .scr [hidden]{display:none!important}.scr .ib[aria-pressed=true]{background:var(--ac)}
 .scrh2{display:flex;gap:6px;flex-wrap:wrap}
 #spdf{flex:1;min-height:0;width:100%;border:0;border-radius:14px;background:#fff}
-@media(max-width:1199px){.cols{grid-template-columns:270px minmax(0,1fr)}.scr{grid-column:1/-1;position:static;height:auto}#scrt{flex:none;height:420px}#spdf{flex:none;height:560px}}
+@media(max-width:1439px){.cols{grid-template-columns:270px minmax(0,1fr)}.scr{grid-column:1/-1;position:static;height:auto}#scrt{flex:none;height:420px}#spdf{flex:none;height:560px}}
 @media(max-width:800px){.cols{grid-template-columns:1fr}.side{position:static;max-height:none}#sl{flex-direction:row;overflow-x:auto}.scn{min-width:200px}.w{padding:16px 14px 190px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style></head><body>
@@ -103,12 +104,13 @@ input[type=range]{accent-color:var(--ac)}
 <div class="cols"><aside class="side" aria-label="Scenes"><div id="sl"></div><button class="btn" id="ascn">+ Add scene</button></aside>
 <div class="main"><div class="mh"><h2 id="sn"></h2><span id="sc"></span><button class="btn" id="show" type="button">Show on tab 2</button></div><div class="grid" id="grid"></div>
 <div class="sfxh"><h2>Sound effects</h2><span class="sp"></span><label>Volume <input type="range" id="sfxv" min="0" max="1" step="0.01" aria-label="Effects volume"></label><button class="btn gray" id="sfxs" type="button">Stop effects</button><button class="btn" id="sfxa" type="button">+ Add effects</button></div><div class="sfxg" id="sfxg"></div></div>
-<aside class="scr" aria-label="Script"><div class="scrh"><h2>Script</h2><span id="scrn"></span><span class="sp"></span><button class="ib" id="sfm" type="button" aria-label="Smaller text">A−</button><button class="ib" id="sfp" type="button" aria-label="Larger text">A+</button><button class="ib" id="sfi" type="button" title="Load a .txt or .md file into this scene’s script">Import</button></div><div class="scrh2"><button class="ib" id="vt" type="button">Text</button><button class="ib" id="vp" type="button">PDF</button><button class="ib" id="spo" type="button" title="Open the PDF in its own tab">Open PDF</button><button class="ib ed" id="spx" type="button">Remove PDF</button><button class="ib" id="spa" type="button" title="Show a PDF script exactly as it is">Add PDF</button></div><iframe id="spdf" title="PDF script" hidden></iframe><textarea id="scrt" placeholder="Paste or type the script for this scene…" aria-label="Script for this scene"></textarea></aside></div>
+<aside class="scr" aria-label="Script"><div class="scrh"><h2>Script</h2><span id="scrn"></span><span class="sp"></span><button class="ib" id="sfm" type="button" aria-label="Smaller text">A−</button><button class="ib" id="sfp" type="button" aria-label="Larger text">A+</button><button class="ib" id="sfi" type="button" title="Load a .txt or .md file into this scene’s script">Import</button></div><div class="scrh2"><button class="ib" id="vt" type="button">Text</button><button class="ib" id="vp" type="button">PDF</button><button class="ib" id="spg" type="button" title="Show this PDF in every scene that has no PDF of its own">Use in all scenes</button><button class="ib" id="spo" type="button" title="Open the PDF in its own tab">Open PDF</button><button class="ib ed" id="spx" type="button">Remove PDF</button><button class="ib" id="spa" type="button" title="Show a PDF script exactly as it is">Add PDF</button></div><iframe id="spdf" title="PDF script" hidden></iframe><textarea id="scrt" placeholder="Paste or type the script for this scene…" aria-label="Script for this scene"></textarea></aside></div>
 <input type="file" id="fp" accept="application/pdf,.pdf" hidden><input type="file" id="fs" accept=".txt,.md,text/plain" hidden><input type="file" id="fx" accept="audio/*,.mp3" multiple hidden><input type="file" id="fa" accept="audio/*,.mp3" multiple hidden><input type="file" id="fc" accept="image/*" hidden><input type="file" id="fb" accept="image/*" hidden>
 </div>
 <div id="em" role="dialog" aria-modal="true" aria-labelledby="em-h"><div class="emc"><h2 id="em-h">Choose an emoji</h2><div class="emg" id="em-g"></div><div class="emi"><input id="em-i" maxlength="16" placeholder="Or type or paste any emoji" aria-label="Type or paste an emoji"><button type="button" class="btn" id="em-u">Use</button></div><div class="emb"><button type="button" class="btn gray" id="em-n">No emoji</button><button type="button" class="btn gray" id="em-x">Cancel</button></div></div></div>
+<div id="lk" role="dialog" aria-modal="true" aria-labelledby="lk-h"><div class="emc"><h2 id="lk-h">Link sound effects</h2><p class="lkn" id="lk-n"></p><div class="lkl" id="lk-l"></div><div class="emb"><button type="button" class="btn" id="lk-x">Done</button></div></div></div>
 <div id="tr" role="dialog" aria-modal="true" aria-labelledby="tr-h"><div class="trc"><h2 id="tr-h">Trim</h2><p id="tr-n"></p><canvas id="tr-c" height="130" aria-label="Waveform. Drag the start and end handles."></canvas><div class="trf"><label>Start (seconds)<input type="number" id="tr-s" min="0" step="0.1"></label><label>End (seconds)<input type="number" id="tr-e" min="0" step="0.1"></label><span id="tr-l"></span></div><div class="tre" id="tr-m" role="alert"></div><div class="trb"><button type="button" class="btn gray" id="tr-p">Preview</button><button type="button" class="btn gray" id="tr-r">Reset</button><button type="button" class="btn gray" id="tr-x">Cancel</button><button type="button" class="btn" id="tr-ok">Save trim</button></div></div></div>
-<div id="bar" role="region" aria-label="Now playing"><button id="pp" aria-label="Play or pause"></button><div id="bt"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"><span id="tm">0:00 / 0:00</span><label><input type="checkbox" id="loop"> Loop</label><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume"><button class="b2" id="fade">Fade out</button><button class="b2" id="stop">Stop</button></div>
+<div id="bar" role="region" aria-label="Now playing"><button id="pp" aria-label="Play or pause"></button><div id="bt"></div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position"><span id="tm">0:00 / 0:00</span><label><input type="checkbox" id="loop"> Loop</label><label title="Fade the song in over its first 2 seconds"><input type="checkbox" id="afin"> Auto fade in</label><label title="Fade the song out over its last 2 seconds"><input type="checkbox" id="afade"> Auto fade out</label><input type="range" id="vol" min="0" max="1" step="0.01" aria-label="Volume"><button class="b2" id="fade">Fade out</button><button class="b2" id="stop">Stop</button></div>
 <script>
 const $=s=>document.querySelector(s);
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -140,7 +142,7 @@ function lockUI(){document.body.classList.toggle('lock',lock);document.querySele
 function drawScenes(){$('#sl').innerHTML=S.scenes.map(s=>`<div class="scn${s.id===sel?' on':''}" data-id="${s.id}"${s.bg?` data-k="b:${s.id}"`:''}><div class="row ed"><button class="ib scg" draggable="true" title="Drag to reorder" aria-label="Drag to move this scene">${GRIP}</button><button class="ib scp" title="Choose a background photo">Photo</button><button class="ib scx" aria-label="Delete this scene" title="Delete scene">×</button></div><input class="scnn" maxlength="60" placeholder="Scene name" value="${E(s.name)}" aria-label="Scene name"><span class="scnc">${cnt(s.id)}</span></div>`).join('');hyd($('#sl'));lockUI()}
 function drawSongs(){const s=scn(sel);$('#sn').textContent=s?(s.name||'Untitled scene'):'';$('#sc').textContent=s?cnt(sel):'';
  const l=s?inScene(sel):[];
- $('#grid').innerHTML=l.length?l.map(t=>`<div class="sbc" data-id="${t.id}"><div class="sbimg"><div class="note">♪</div>${t.c?`<img data-k="c:${t.id}" alt="" draggable="false">`:''}<button class="sbplay" aria-label="Play or pause"></button><div class="ed"><button class="ib sbh" draggable="true" title="Drag to move" aria-label="Drag to move this song">${GRIP}</button><button class="ib sbtr" title="Trim this song">✂ Trim</button><button class="ib sbx" aria-label="Delete this song" title="Delete">×</button></div><button class="ib sbcam ed">Change picture</button>${t.dur?`<span class="dur">${cut(t)}${fmt(eff(t))}</span>`:''}</div><input class="sbt" maxlength="80" placeholder="Untitled song" value="${E(t.title)}" aria-label="Song title"><textarea class="sbd" rows="2" maxlength="500" placeholder="Add a description (scene, cue, notes…)" aria-label="Description">${E(t.desc)}</textarea></div>`).join('')
+ $('#grid').innerHTML=l.length?l.map(t=>`<div class="sbc" data-id="${t.id}"><div class="sbimg"><div class="note">♪</div>${t.c?`<img data-k="c:${t.id}" alt="" draggable="false">`:''}<button class="sbplay" aria-label="Play or pause"></button><div class="ed"><button class="ib sbh" draggable="true" title="Drag to move" aria-label="Drag to move this song">${GRIP}</button><button class="ib sbln" title="Link sound effects that play when this song starts">🔗${(t.fx||[]).filter(i=>(S.sfx||[]).some(x=>x.id===i)).length||''}</button><button class="ib sbtr" title="Trim this song">✂ Trim</button><button class="ib sbx" aria-label="Delete this song" title="Delete">×</button></div><button class="ib sbcam ed">Change picture</button>${t.dur?`<span class="dur">${cut(t)}${fmt(eff(t))}</span>`:''}</div><input class="sbt" maxlength="80" placeholder="Untitled song" value="${E(t.title)}" aria-label="Song title"><textarea class="sbd" rows="2" maxlength="500" placeholder="Add a description (scene, cue, notes…)" aria-label="Description">${E(t.desc)}</textarea></div>`).join('')
   :`<p class="empty">${!S.scenes.length?'No scenes yet. Press “+ Add scene” on the left to start.':'No songs in this scene yet. Press “+ Add songs” or drop MP3 files on this page.'}</p>`;
  $('#grid').querySelectorAll('.sbd').forEach(grow);hyd($('#grid'));lockUI();syncPlay()}
 async function backdrop(){const s=scn(sel);document.body.style.backgroundImage='';if(s&&s.bg){const id=s.id,u=await url('b:'+id);if(u&&sel===id)document.body.style.backgroundImage='url("'+u+'")'}drawDisp()}
@@ -203,13 +205,15 @@ $('#fx').onchange=e=>{const fs=[...e.target.files];e.target.value='';addSfx(fs)}
 /* ---- script: a text document for each scene, shown on the right ---- */
 const scrt=$('#scrt');let sf=+store('sb_sf')||16;const setSf=()=>scrt.style.setProperty('--sf',sf+'px');setSf();
 const pf=$('#spdf');
+/* one PDF can be shared by every scene (stored as p:g); a scene's own PDF takes priority */
+const pdfKey=s=>s.pdf?'p:'+s.id:'p:g';
 function drawScript(){const s=scn(sel);$('#scrn').textContent=s?(s.name||'Untitled scene'):'';scrt.disabled=!s;const v=s&&s.script||'';if(scrt.value!==v)scrt.value=v;
- const has=!!(s&&s.pdf),pv=has&&s.view!=='text';
+ const own=!!(s&&s.pdf),has=own||!!(s&&S.gpdf),pv=has&&s.view!=='text';
  $('#sfi').disabled=$('#spa').disabled=lock||!s;
- ['#vt','#vp','#spo','#spx'].forEach(i=>$(i).hidden=!has);$('#spa').hidden=has;
+ ['#vt','#vp','#spo','#spx'].forEach(i=>$(i).hidden=!has);$('#spa').hidden=own;$('#spg').hidden=!own;
  $('#vt').setAttribute('aria-pressed',!pv);$('#vp').setAttribute('aria-pressed',pv);
  scrt.hidden=pv;pf.hidden=!pv;$('#sfm').hidden=$('#sfp').hidden=$('#sfi').hidden=pv;
- if(pv){const key='p:'+s.id+':'+(s.pv||0);if(pf.dataset.k!==key){pf.dataset.k=key;url('p:'+s.id).then(u=>{if(u&&pf.dataset.k===key)pf.src=u+'#view=FitH'})}}
+ if(pv){const fk=pdfKey(s),key=fk+':'+(own?s.pv||0:S.gv||0);if(pf.dataset.k!==key){pf.dataset.k=key;url(fk).then(u=>{if(u&&pf.dataset.k===key)pf.src=u+'#view=FitH'})}}
  else if(pf.dataset.k){pf.dataset.k='';pf.removeAttribute('src')}}
 scrt.addEventListener('input',()=>{const s=scn(sel);if(!s||lock)return;s.script=scrt.value;later(save)});
 $('#sfm').onclick=()=>{sf=Math.max(12,sf-2);store('sb_sf',sf);setSf()};
@@ -228,11 +232,24 @@ $('#fp').onchange=async e=>{const f=e.target.files[0];e.target.value='';const s=
  if(!(f.type==='application/pdf'||/\.pdf$/i.test(f.name)))return toast('Choose a PDF file.');
  if(f.size>50*1024*1024)return toast('That PDF is too large. Keep it under 50 MB.');
  try{drop('p:'+s.id);await putF('p:'+s.id,new Blob([f],{type:'application/pdf'}));s.pdf=true;s.view='pdf';s.pv=(s.pv||0)+1;await save();drawScript();toast('PDF added.')}catch(x){toast('Could not save that PDF.')}};
-$('#spo').onclick=async()=>{const s=scn(sel);if(!s||!s.pdf)return;const u=urls.get('p:'+s.id)||await url('p:'+s.id);if(u&&!window.open(u,'_blank'))toast('Your browser blocked the new tab. Allow pop-ups for this page.')};
-$('#spx').onclick=async()=>{const s=scn(sel);if(!s||!s.pdf||lock||!confirm('Remove the PDF from this scene?'))return;await delF('p:'+s.id);s.pdf=false;s.view='';await save();drawScript()};
+$('#spo').onclick=async()=>{const s=scn(sel);if(!s||!(s.pdf||S.gpdf))return;const k=pdfKey(s),u=urls.get(k)||await url(k);if(u&&!window.open(u,'_blank'))toast('Your browser blocked the new tab. Allow pop-ups for this page.')};
+$('#spx').onclick=async()=>{const s=scn(sel);if(!s||lock||!(s.pdf||S.gpdf))return;
+ if(s.pdf){if(!confirm('Remove the PDF from this scene?'))return;await delF('p:'+s.id);s.pdf=false;s.view=''}
+ else{if(!confirm('Remove the shared PDF from all scenes?'))return;await delF('p:g');S.gpdf=false}
+ await save();drawScript()};
+$('#spg').onclick=async()=>{const s=scn(sel);if(!s||!s.pdf||lock)return;if(S.gpdf&&!confirm('Replace the PDF that every scene currently shows?'))return;
+ try{const b=await getF('p:'+s.id);if(!b)return toast('Could not read that PDF.');drop('p:g');await putF('p:g',b);S.gpdf=true;S.gv=(S.gv||0)+1;await save();drawScript();toast('This PDF now shows in every scene without its own PDF.')}catch(x){toast('Could not save that PDF.')}};
 
 /* ---- emoji picker for effects ---- */
 const EMOJIS='💥 🔔 👏 😂 😱 🚪 👣 🥁 🎺 🎸 🎹 🎤 🔊 📣 ⚡ 🌧️ 🌩️ 🔥 💨 🌊 🐶 🐱 🐦 🐴 🚗 🚨 ✈️ 🚀 💣 🔫 🗡️ 🛎️ 📞 ⏰ 💡 🎬 🎭 🎉 🎊 🎈 👻 💀 😈 ❤️ 💔 ✨ 🌟 🎁 🔨 🍻 👋 🤣 😭 😮 🤔 🎶'.split(' ');
+/* ---- link sound effects to a song: they play when the song starts ---- */
+let lkFor=0;
+function lkOpen(id){const t=trk(id);if(!t||lock)return;lkFor=id;const l=S.sfx||[];$('#lk-n').textContent=l.length?'Checked effects play automatically when “'+(t.title||'Untitled song')+'” starts.':'There are no sound effects yet. Add some under “Sound effects” first.';
+ $('#lk-l').innerHTML=l.map(x=>`<label><input type="checkbox" data-id="${x.id}"${(t.fx||[]).includes(x.id)?' checked':''}><span class="lke">${E(x.emoji||'♪')}</span><span>${E(x.title||'Untitled effect')}</span></label>`).join('');$('#lk').classList.add('on');document.body.style.overflow='hidden'}
+function lkClose(){lkFor=0;$('#lk').classList.remove('on');document.body.style.overflow='';drawSongs()}
+$('#lk-l').addEventListener('change',async e=>{const c=e.target.closest('input[data-id]'),t=trk(lkFor);if(!c||!t||lock)return;const id=+c.dataset.id,f=(t.fx||[]).filter(i=>i!==id);if(c.checked)f.push(id);t.fx=f;await save()});
+$('#lk-x').onclick=lkClose;$('#lk').addEventListener('mousedown',e=>{if(e.target===$('#lk'))lkClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#lk').classList.contains('on')){e.preventDefault();e.stopImmediatePropagation();lkClose()}},true);
 let emFor=0;
 $('#em-g').innerHTML=EMOJIS.map(e=>`<button type="button" data-e="${e}" aria-label="${e}">${e}</button>`).join('');
 const firstG=v=>{v=String(v||'').trim();if(!v)return'';try{return[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(v)][0].segment}catch(e){return Array.from(v)[0]||''}};
@@ -297,25 +314,32 @@ function stopPlay(close){stopFade();au.pause();try{au.currentTime=rng.s}catch(e)
 function fadeOut(){if(au.paused||fadeT)return;const v0=au.volume,t0=performance.now();fadeT=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/2000);au.volume=v0*(1-k);if(k>=1)stopPlay()},50)}
 async function play(id){if(cur===id&&au.src){au.paused?au.play().catch(()=>{}):au.pause();return}
  stopFade();const t=trk(id);if(!t)return;const n=++load,u=await url('a:'+id);if(n!==load)return;if(!u)return toast('That song’s file is missing.');
- cur=id;rng={s:t.ts||0,e:t.te||0};au.src=u;if(rng.s>0)au.currentTime=rng.s;setLoop();if(dReady()&&shown!==t.scene){shown=t.scene;drawDisp();updShow()}   /* tab 2 follows the song you play */$('#bt').textContent=t.title||'Untitled song';$('#bar').classList.add('on');try{await au.play()}catch(e){}syncPlay()}
+ cur=id;rng={s:t.ts||0,e:t.te||0};au.src=u;if(rng.s>0)au.currentTime=rng.s;setLoop();autoFade();if(dReady()&&shown!==t.scene){shown=t.scene;drawDisp();updShow()}   /* tab 2 follows the song you play */$('#bt').textContent=t.title||'Untitled song';$('#bar').classList.add('on');try{await au.play()}catch(e){}syncPlay();(t.fx||[]).forEach(i=>{if((S.sfx||[]).some(x=>x.id===i))sfxFire(i)})}
 ['play','pause','ended'].forEach(e=>au.addEventListener(e,syncPlay));
 /* a trimmed song plays only from its start point to its end point; looping repeats just that part */
 const manual=()=>rng.s>0||rng.e>0,setLoop=()=>{au.loop=$('#loop').checked&&!manual()};
-const chk=()=>{if(rng.e>0&&au.currentTime>=rng.e){if($('#loop').checked)au.currentTime=rng.s;else{au.pause();au.currentTime=rng.s}}};
-au.addEventListener('play',()=>{clearInterval(rt);rt=setInterval(chk,40)});au.addEventListener('pause',()=>clearInterval(rt));
+const afOn=()=>$('#afade').checked&&!$('#loop').checked;
+const autoFade=()=>{if(fadeT)return;const v=+vol.value,d=au.duration||0,e=rng.e>0?rng.e:d,len=e-rng.s,F=len>0&&isFinite(len)?Math.min(2,len/2):2;let k=1;
+ if($('#afin').checked)k=Math.min(k,Math.max(0,au.currentTime-rng.s)/F);
+ if(afOn()&&e>0&&isFinite(e))k=Math.min(k,(e-au.currentTime)/F);
+ au.volume=v*Math.min(1,Math.max(0,k))};
+const chk=()=>{autoFade();if(rng.e>0&&au.currentTime>=rng.e){if($('#loop').checked)au.currentTime=rng.s;else{au.pause();au.currentTime=rng.s}}};
+au.addEventListener('play',()=>{autoFade();clearInterval(rt);rt=setInterval(chk,40)});au.addEventListener('pause',()=>clearInterval(rt));
 au.addEventListener('ended',()=>{if(manual()&&$('#loop').checked&&cur){au.currentTime=rng.s;au.play().catch(()=>{})}});
 ['timeupdate','loadedmetadata'].forEach(e=>au.addEventListener(e,tm));
 $('#pp').onclick=()=>{if(au.src)au.paused?au.play().catch(()=>{}):au.pause()};
 seek.oninput=()=>{const d=au.duration;if(!d)return;const s0=rng.s,e0=rng.e>0?rng.e:d;au.currentTime=s0+seek.value/1000*(e0-s0)};
 vol.oninput=()=>{au.volume=+vol.value;store('sb_vol',vol.value)};
 $('#loop').onchange=()=>setLoop();
+$('#afade').checked=store('sb_afade')==='1';$('#afin').checked=store('sb_afin')==='1';
+$('#afade').onchange=()=>{store('sb_afade',$('#afade').checked?'1':'0');autoFade()};$('#afin').onchange=()=>{store('sb_afin',$('#afin').checked?'1':'0');autoFade()};
 $('#fade').onclick=fadeOut;$('#stop').onclick=()=>stopPlay();
 addEventListener('keydown',e=>{if(e.code!=='Space'||!au.src||$('#tr').classList.contains('on'))return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|BUTTON)$/.test(a.tagName))return;e.preventDefault();au.paused?au.play().catch(()=>{}):au.pause()});
 
 /* ---- clicks and typing ---- */
 let coverFor=0,bgFor=0;
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.sbc');if(!c)return;const id=+c.dataset.id;
- if(e.target.closest('.sbplay'))play(id);else if(e.target.closest('.sbx'))rmTrack(id);else if(e.target.closest('.sbtr')&&!lock)trOpen('a',id);else if(e.target.closest('.sbcam')&&!lock){coverFor=id;$('#fc').click()}});
+ if(e.target.closest('.sbplay'))play(id);else if(e.target.closest('.sbx'))rmTrack(id);else if(e.target.closest('.sbln')&&!lock)lkOpen(id);else if(e.target.closest('.sbtr')&&!lock)trOpen('a',id);else if(e.target.closest('.sbcam')&&!lock){coverFor=id;$('#fc').click()}});
 $('#sl').addEventListener('click',e=>{const c=e.target.closest('.scn');if(!c)return;const id=+c.dataset.id;
  if(e.target.closest('.scx'))return rmScene(id);
  if(e.target.closest('.scp')){if(!lock){bgFor=id;$('#fb').click()}return}
